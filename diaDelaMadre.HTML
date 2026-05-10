@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para una Madre Especial</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #fff5f7 0%, #fce4ec 100%);
+            height: 100vh;
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .tarjeta-madre {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(233, 30, 99, 0.15);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            z-index: 10;
+        }
+
+        h1, h2, .poema {
+            font-family: 'Dancing Script', cursive;
+            color: #ad1457;
+        }
+
+        .btn-floral {
+            background: linear-gradient(45deg, #f06292, #ec407a);
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        #pantalla-final {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: white;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            text-align: center;
+            animation: fadeIn 1.5s forwards;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .verso {
+            font-size: 1.3rem;
+            margin: 8px;
+            color: #880e4f;
+            opacity: 0;
+            animation: aparecer 1s forwards;
+        }
+
+        .biblia {
+            font-style: italic;
+            font-size: 1.1rem;
+            color: #ad1457;
+            border-left: 3px solid #f06292;
+            padding-left: 15px;
+            margin: 20px auto;
+            max-width: 400px;
+        }
+
+        @keyframes aparecer { to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .flor {
+            position: absolute;
+            pointer-events: none;
+            animation: caer linear forwards;
+        }
+
+        @keyframes caer { to { transform: translateY(110vh) rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <div id="paso1" class="tarjeta-madre">
+        <div style="font-size: 3.5rem;">🌸</div>
+        <h1>¡Hola!</h1>
+        <p>Escribe el nombre de esa mamá maravillosa:</p>
+        <input type="text" id="inputNombre" class="form-control rounded-pill text-center mb-3" placeholder="Nombre de mamá...">
+        <button class="btn-floral" onclick="irAMensaje()">Ver mi mensaje</button>
+    </div>
+
+    <div id="pantalla-final">
+        <div style="font-size: 3rem;">🌹</div>
+        <h1 class="mb-3">Para ti, <span id="nombre-final"></span></h1>
+        
+        <div class="px-3">
+            <p class="verso" style="animation-delay: 0.5s;">Gracias por cada sacrificio y cada abrazo,</p>
+            <p class="verso" style="animation-delay: 1.5s;">por guiar mis pasos y ser mi mayor apoyo.</p>
+            <p class="verso" style="animation-delay: 2.5s; font-weight: 500;">Eres el regalo más grande que la vida me ha dado.</p>
+            
+            <div class="verso biblia" style="animation-delay: 3.5s;">
+                "El amor es sufrido, es benigno... todo lo sufre, todo lo cree, todo lo espera, todo lo soporta." <br>
+                <strong>— 1 Corintios 13:4-7</strong>
+            </div>
+
+            <p class="verso" style="animation-delay: 5s; font-size: 1.5rem; font-weight: bold;">¡Te amo con todo mi corazón! ❤️</p>
+            
+            <button class="btn-floral" style="animation-delay: 6s;" onclick="enviarMensaje()">Enviar un abrazo virtual 🤗</button>
+        </div>
+    </div>
+
+    <script>
+        let nombreMadre = "";
+        // RECUERDA CAMBIAR ESTE NÚMERO (Ej: 503 para El Salvador)
+        const TU_NUMERO = "503XXXXXXXX"; 
+
+        function irAMensaje() {
+            nombreMadre = document.getElementById('inputNombre').value;
+            if(!nombreMadre) return alert("¡Por favor, escribe un nombre! 🌸");
+            
+            document.getElementById('paso1').style.display = 'none';
+            const final = document.getElementById('pantalla-final');
+            final.style.display = 'flex';
+            document.getElementById('nombre-final').innerText = nombreMadre;
+            
+            setInterval(crearFlor, 400);
+        }
+
+        function enviarMensaje() {
+            const msg = "¡Hola! He visto tu sorpresa. Gracias por el detalle y por ese mensaje tan lindo. ¡Te amo mucho! ❤️🌸";
+            const url = "https://wa.me/" + TU_NUMERO + "?text=" + encodeURIComponent(msg);
+            window.open(url, '_blank');
+        }
+
+        function crearFlor() {
+            const flores = ['🌸', '🌹', '🌺', '🌷', '🌼'];
+            const f = document.createElement('div');
+            f.innerHTML = flores[Math.floor(Math.random() * flores.length)];
+            f.className = 'flor';
+            f.style.left = Math.random() * 100 + 'vw';
+            f.style.top = '-10vh';
+            f.style.fontSize = Math.random() * 20 + 20 + 'px';
+            f.style.animationDuration = Math.random() * 3 + 4 + 's';
+            document.body.appendChild(f);
+            setTimeout(() => f.remove(), 6000);
+        }
+    </script>
+</body>
+</html>
